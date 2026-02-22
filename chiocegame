@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 int main()
 {
@@ -19,6 +20,15 @@ int main()
     
     printf("What do want to want to do\n A. Guessing Game\n B. Story Mode\n C.MPG calculator\n");// Menu
     scanf(" %c", &choice);
+
+    if (choice >= 'A' && choice <= 'Z') {// to make it so you can use a uppercase or lowercase letter
+        choice = choice + 32;
+    }
+    else if (choice >= 'a' && choice <= 'z') {
+        choice = choice - 32;
+    }
+    
+    printf("Toggled: %c\n", choice);
     
     switch(choice) //first switch statement (CHAR)
     {
