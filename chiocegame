@@ -1,0 +1,116 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    char choice;
+    char choice2;
+    int number = 20; // Initializing and declaring varibles (The number for guessing game)
+    int guess; //declaring variables
+    int choice1;
+    char name[40];
+    char favcar[40];
+    char favfood[40];
+    char favcolor[40];
+    char weather[20];
+    float speed;
+    float gallons; 
+    float miles;
+    
+    printf("What do want to want to do\n A. Guessing Game\n B. Story Mode\n C.MPG calculator\n");// Menu
+    scanf(" %c", &choice);
+    
+    switch(choice) //first switch statement (CHAR)
+    {
+        case('A'): //guessing game 
+        {
+            printf("Pick a number\n");// pick a number
+            scanf(" %d", &guess);
+            
+            if(guess == number) // if guess is the same as number you win
+            {
+                printf("You guessed correct\n");
+            }
+            
+            do //for multiple tries
+            {
+              if(guess > number) // if guess is bigger than number 
+              {
+                printf("The number is too big\nTry again\n");
+              }
+              else if (guess < number) // if guess is smaller than number 
+              {
+                printf("The number is too small\nTry again\n");
+              }
+              scanf(" %d", &guess);
+            }
+            while ((guess > number) || (guess < number));
+            
+            break;
+        }
+        case('B'): //Story mode
+        {
+            printf("Welcome to Story Mode\n");
+            printf("1.Story about yourself\n2. Drive a car\n"); //Menu
+            scanf(" %d", &choice1);
+            
+            switch(choice1) //Second Switch statement (INT)
+            {
+                case(1):// story about you
+                {
+                    printf("What is your name?\n");
+                    scanf(" %s", name);
+                    printf("What is your favorite car?\n");
+                    scanf(" %s", favcar);
+                    printf("What is your favorite food?\n");
+                    scanf(" %s", favfood);
+                    printf("What is your favorite color\n"); //Getting information
+                    scanf(" %s", favcolor);
+                    
+                    printf("My name is %s and my favorite car is %s. I like to eat %s and my favorite color is %s\n", name, favcar, favfood, favcolor);
+                    //printing the story
+                    break;
+                }
+                case(2): //car driving
+                {
+                    printf("Do you want to drive the car?(Y or N)\n");// If you want to drive
+                    scanf(" %c", &choice2);
+                    
+                    switch(choice2) //Third Switch statement (CHAR)
+                    {
+                        case('Y'): // If you want to drive
+                        {
+                            printf("How fast are you going to drive?\n");
+                            scanf(" %f", &speed);
+                            printf("How is the weather?\n"); //Getting information
+                            scanf(" %s", weather);
+                            printf("You went %.2f mph in %s weather\n", speed, weather); //printing information
+                            break;
+                        }
+                        
+                          case('N'):
+                        {
+                            printf("You took a walk instead");
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+            break;
+        }
+        case('C'):
+        {
+          printf("How many gallons of gas does your car have?\n"); //asking gallons
+          scanf(" %f", &gallons); 
+          
+          printf("How many miles can your car go?\n"); // asking miles
+          scanf(" %f", &miles);
+          
+          float mpg = miles / gallons; //equation for mpg
+          
+          printf("Your car's mpg is %.2f", mpg); // printing mpg
+          break;
+        }
+    }
+}
